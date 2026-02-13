@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Urte ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-dark: #d63384;
+            --pink-light: #ffb6c1;
+            --bg-gradient: linear-gradient(135deg, #fff0f6 0%, #ffe6f2 100%);
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-gradient);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            text-align: center;
+            user-select: none;
+        }
+
+        /* --- İMZA KISMI (SAĞ ALT) --- */
+        .footer-signature {
+            position: fixed;
+            bottom: 15px;
+            right: 20px;
+            font-size: 14px;
+            color: var(--pink-dark);
+            background: rgba(255, 255, 255, 0.6);
+            padding: 8px 15px;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            font-weight: bold;
+            pointer-events: none;
+            animation: fadeIn 2s ease;
+        }
+
+        /* --- Emoji Animasyonları --- */
+        .emoji-scene {
+            font-size: 100px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+            transition: all 0.5s ease;
+            cursor: default;
+        }
+
+        .bounce {
+            animation: bounce 2s infinite ease-in-out;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.05); }
+        }
+
+        .heartbeat {
+            animation: beat 1s infinite;
+            display: inline-block;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- Genel Düzen --- */
+        .container {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.15);
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            z-index: 10;
+            transition: transform 0.3s;
+        }
+
+        h1 {
+            color: var(--pink-dark);
+            font-size: 2rem;
+            margin: 10px 0;
+            line-height: 1.3;
+        }
+
+        p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* --- Butonlar --- */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .btn-yes {
+            background: #28a745;
+            color: white;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+        .btn-yes:hover { transform: scale(1.05); background: #218838; }
+
+        .btn-no {
+            background: #dc3545;
+            color: white;
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+            position: relative;
+        }
+
+        .hidden { display: none; }
+
+        /* --- Hediye Kutuları --- */
+        .gifts {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .gift-box {
+            font-size: 50px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .gift-box:hover { transform: translateY(-10px) rotate(10deg); }
+        .gift-box::after {
+            content: 'Atidaryk!'; 
+            font-size: 12px;
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--pink-dark);
+            opacity: 0;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+        .gift-box:hover::after { opacity: 1; }
+
+        /* --- Modal (Popup) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 80%;
+            animation: popup 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popup {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-emoji { font-size: 80px; margin-bottom: 10px; display: block; }
+        .close-btn {
+            margin-top: 20px;
+            background: #666;
+            color: white;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* --- Arkaplan Süsleri --- */
+        .bg-shape {
+            position: absolute;
+            color: rgba(214, 51, 132, 0.1);
+            z-index: 1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div style="position: fixed; width: 100%; height: 100%; top:0; left:0; pointer-events:none;">
+        <div class="bg-shape" style="top: 10%; left: 5%; font-size: 100px;">❤</div>
+        <div class="bg-shape" style="bottom: 15%; right: 10%; font-size: 150px;">❤</div>
+        <div class="bg-shape" style="top: 20%; right: 20%; font-size: 60px;">💌</div>
+        <div class="bg-shape" style="bottom: 5%; left: 15%; font-size: 80px;">🌹</div>
+    </div>
+
+    <div class="footer-signature">Made with ❤️ by Eralp</div>
+
+    <div class="container" id="screen1">
+        <div class="emoji-scene bounce">🐻🌸</div>
+        <h1>Labas, Urte! 👋<br>Ar eitum su manimi į pasimatymą?</h1>
+        <p>(Selam Urte! Benimle randevuya çıkar mısın?)</p>
+
+        <div class="btn-group">
+            <button class="btn-yes" onclick="sayYes()">Taip, Žinoma! 💖</button>
+            <button class="btn-no" id="btnNo" onmouseover="moveBtn()" onclick="fakeError()">Ne...</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="screen2">
+        <div class="emoji-scene"><span class="bounce">🐻</span><span class="heartbeat">❤️</span><span class="bounce">🐰</span></div>
+        <h1>Valio, Urte! 💖</h1>
+        <p>Aš labai laimingas! Štai tau staigmenos:<br><small>(Yaşasın Urte! Kabul ettin!)</small></p>
+
+        <div class="gifts">
+            <div class="gift-box" onclick="openGift(1)">🎁</div>
+            <div class="gift-box" onclick="openGift(2)">💌</div>
+            <div class="gift-box" onclick="openGift(3)">🌹</div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+        <div class="modal-content">
+            <span id="modalEmoji" class="modal-emoji"></span>
+            <h2 id="modalTitle" style="color:#d63384; margin:0;"></h2>
+            <p id="modalText" style="margin-top:10px;"></p>
+            <button class="close-btn" onclick="document.getElementById('modal').style.display='none'">Uždaryti (Kapat)</button>
+        </div>
+    </div>
+
+    <script>
+        function createConfetti() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff'];
+            for (let i = 0; i < 50; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.width = '10px';
+                conf.style.height = '10px';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-10px';
+                conf.style.zIndex = '999';
+                conf.style.borderRadius = '50%';
+                document.body.appendChild(conf);
+
+                const duration = Math.random() * 3 + 2;
+                conf.animate([
+                    { transform: `translate(0, 0)` },
+                    { transform: `translate(${Math.random()*100 - 50}px, 100vh) rotate(360deg)` }
+                ], {
+                    duration: duration * 1000,
+                    easing: 'linear',
+                    fill: 'forwards'
+                });
+
+                setTimeout(() => conf.remove(), duration * 1000);
+            }
+        }
+
+        function sayYes() {
+            document.getElementById('screen1').classList.add('hidden');
+            document.getElementById('screen2').classList.remove('hidden');
+            createConfetti();
+            setInterval(createConfetti, 2000);
+        }
+
+        function moveBtn() {
+            const btn = document.getElementById('btnNo');
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 150);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function fakeError() {
+            alert("Klaida: Negalima pasirinkti! Urte, prašau! ❤️\n(Hata: Seçilemez! Urte, lütfen!)");
+            moveBtn();
+        }
+
+        // Hediye İçerikleri (Urte'ye Özel)
+        const giftData = {
+            1: { emoji: "😘", title: "Bučinys Tau!", text: "Urte, sana kocaman bir öpücük gönderiyorum!" },
+            2: { emoji: "🎶", title: "Mūsų Daina", text: "Senin için bir şarkı tuttum." },
+            3: { emoji: "🧸", title: "Apkabink Mane", text: "Seni kocaman kucaklıyorum!" }
+        };
+
+        function openGift(id) {
+            const data = giftData[id];
+            document.getElementById('modalEmoji').innerText = data.emoji;
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalText').innerText = data.text;
+            document.getElementById('modal').style.display = 'flex';
+            createConfetti();
+        }
+
+        function closeModal(e) {
+            if(e.target.id === 'modal') {
+                document.getElementById('modal').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
